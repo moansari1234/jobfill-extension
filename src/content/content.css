@@ -1,0 +1,13 @@
+/* content/content.css – visual feedback injected into host pages */
+
+.jobfill-filled {
+  outline: 2px solid #22c55e !important;
+  background-color: rgba(34, 197, 94, 0.07) !important;
+  transition: outline 0.3s ease, background-color 0.3s ease;
+}
+
+.jobfill-skipped {
+  outline: 2px solid #f59e0b !important;
+  background-color: rgba(245, 158, 11, 0.07) !important;
+  transition: outline 0.3s ease, background-color 0.3s ease;
+}

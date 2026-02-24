@@ -1,0 +1,18 @@
+# System
+.DS_Store
+Thumbs.db
+
+# Node (if you add a build step later)
+node_modules/
+dist/
+
+# Chrome extension build artifacts
+*.zip
+
+# Editor
+.vscode/
+.idea/
+
+# Secrets (never commit keys)
+*.env
+.env*

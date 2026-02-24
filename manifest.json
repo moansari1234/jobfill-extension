@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "JobFill – Smart Application Autofill",
+  "version": "0.1.0",
+  "description": "Autofill job applications on Greenhouse, Workday, Ashby, iCIMS, Workable, and ADP.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.greenhouse.io/*",
+    "https://*.greenhouse-recruiting.com/*",
+    "https://*.myworkdayjobs.com/*",
+    "https://*.workday.com/*",
+    "https://*.ashbyhq.com/*",
+    "https://*.lever.co/*",
+    "https://*.icims.com/*",
+    "https://*.workable.com/*",
+    "https://*.adp.com/*"
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.greenhouse.io/*",
+        "https://*.greenhouse-recruiting.com/*",
+        "https://*.myworkdayjobs.com/*",
+        "https://*.workday.com/*",
+        "https://*.ashbyhq.com/*",
+        "https://*.lever.co/*",
+        "https://*.icims.com/*",
+        "https://*.workable.com/*",
+        "https://*.adp.com/*"
+      ],
+      "js": ["src/content/content.js"],
+      "css": ["src/content/content.css"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "src/dashboard/dashboard.html",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  }
+}
